@@ -1,6 +1,6 @@
 # Playwright QA Test Repository
 
-[![Playwright Tests](https://github.com/Giuseppi16/playwright-todo-qa-portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/Giuseppi16/playwright-todo-qa-portfolio/actions/workflows/playwright.yml)
+[![Playwright Tests](https://github.com/Giuseppi16/playwright-qa-portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/Giuseppi16/playwright-qa-portfolio/actions/workflows/playwright.yml)
 
 This is an **example test repository**, meant as a base for creating and maintaining different test sets for different testing sites. Each site gets its own page objects, specs and test-case document, and shares the same conventions.
 
