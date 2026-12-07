@@ -2,6 +2,8 @@
 // the accepted usernames and the shared password, and the inventory lists the
 // products. Prices are deliberately NOT stored here: tests read them from the UI.
 
+// Public demo credential: saucedemo.com prints this password on its own login page
+// for every test user. It is not a secret and gives access to nothing real.
 export const PASSWORD = 'secret_sauce';
 
 export const USERS = {

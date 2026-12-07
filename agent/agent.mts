@@ -24,7 +24,7 @@ function runTest(file: string): TestResult {
   };
 }
 
-const result = runTest('tests/todo.spec.ts');
+const result = runTest('tests/todo/add-task.spec.ts');
 
 console.log(result.output);
 console.log(result.passed ? 'RESULT: PASSED' : 'RESULT: FAILED');

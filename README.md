@@ -20,12 +20,14 @@ All sets are written in TypeScript with the Page Object Model.
 - `data/`: test data per site, read from the live site and documented.
 - `utils/`: small shared helpers.
 - `docs/`: one test-case table with open questions per site.
+- `agent/`: experimental scripts that draft tests with Claude. A human reviews every draft. See [agent/README.md](agent/README.md).
 - `.github/workflows/playwright.yml`: runs the suite on every push and pull request.
 
 ## Conventions
 
 - Test titles carry an ID (`TC-xx`, `SD-xx`) that matches the site's test-case document.
 - Test data is never assumed: it is read from the site, and values that can change (such as prices) are read at run time.
+- The SauceDemo password (`secret_sauce`) is a public demo credential printed on the site's own login page. It is not a secret.
 - Tests tagged `@assumption` cover behaviour the requirements do not define yet. They are listed as open questions.
 - Adding a new site: create `pages/<site>/`, `tests/<site>/`, `data/<site>.ts` and `docs/<site>-test-cases.md`.
 
@@ -34,7 +36,11 @@ All sets are written in TypeScript with the Page Object Model.
 ```
 npm install
 npx playwright install chromium
-npx playwright test
-npx playwright test tests/saucedemo
-npx playwright test --grep-invert "@assumption"
+npm run test:chromium
+npm run typecheck
+npx playwright test tests/saucedemo --project=chromium
+npx playwright test --project=chromium --grep-invert "@assumption"
+
+# All browsers (also needs: npx playwright install firefox webkit)
+npm test
 ```

@@ -41,6 +41,7 @@ export class InventoryPage {
   }
 
   async names(): Promise<string[]> {
+    await this.items.first().waitFor();
     return this.items.getByTestId('inventory-item-name').allInnerTexts();
   }
 

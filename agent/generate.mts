@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 
 function askClaude(prompt: string): string {
   const env = { ...process.env };
@@ -23,7 +23,7 @@ function askClaude(prompt: string): string {
 const scenario = process.argv[2];
 
 if (!scenario) {
-  throw new Error('Describe the test: node generate.mts "your scenario"');
+  throw new Error('Describe the test: node agent/generate.mts "your scenario"');
 }
 
 const prompt = `
@@ -44,7 +44,10 @@ const code = askClaude(prompt)
   .replace(/^```[a-z]*\s*/i, '')
   .replace(/\s*```$/, '');
 
-// 'wx' stops the script from overwriting an existing file.
-writeFileSync('tests/generated.spec.ts', `${code}\n`, { flag: 'wx' });
+// Written outside tests/ on purpose: Playwright and CI never run it until a human
+// reviews it and moves it into tests/. 'wx' stops the script overwriting a file.
+const OUTPUT = 'agent/generated/generated.spec.ts';
+mkdirSync('agent/generated', { recursive: true });
+writeFileSync(OUTPUT, `${code}\n`, { flag: 'wx' });
 
-console.log('Saved to tests/generated.spec.ts. Review it before running.');
+console.log(`Saved to ${OUTPUT}. Review it before moving it into tests/.`);
