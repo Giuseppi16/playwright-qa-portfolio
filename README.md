@@ -4,26 +4,37 @@
 
 This is an **example test repository**, meant as a base for creating and maintaining different test sets for different testing sites. Each site gets its own page objects, specs and test-case document, and shares the same conventions.
 
-The first test set covers the [Playwright TodoMVC demo](https://demo.playwright.dev/todomvc/), written in TypeScript with the Page Object Model.
+## Test sets
+
+| Site | Specs | Cases | Test-case document |
+|---|---|---|---|
+| [Playwright TodoMVC demo](https://demo.playwright.dev/todomvc/) | `tests/todo/` | 28 (`TC-xx`) | [docs/todo-test-cases.md](docs/todo-test-cases.md) |
+| [Swag Labs (SauceDemo)](https://www.saucedemo.com) | `tests/saucedemo/` | 30 (`SD-xx`) | [docs/saucedemo-test-cases.md](docs/saucedemo-test-cases.md) |
+
+All sets are written in TypeScript with the Page Object Model.
 
 ## Structure
 
-- `pages/`: page objects and fixtures. Locators and actions only, no assertions.
-- `tests/todo/`: To-Do specs, split by block: add, All tab, Active tab, Done tab, delete.
-- `docs/test-cases.md`: the test-case table and open questions behind the To-Do specs.
+- `pages/<site>/`: page objects, shared components and fixtures. Locators and actions only, no assertions.
+- `tests/<site>/`: specs, split into one file per block (for example login, cart, checkout).
+- `data/`: test data per site, read from the live site and documented.
+- `utils/`: small shared helpers.
+- `docs/`: one test-case table with open questions per site.
 - `.github/workflows/playwright.yml`: runs the suite on every push and pull request.
 
 ## Conventions
 
-- Test titles carry a `TC-xx` ID that matches the test-case document.
+- Test titles carry an ID (`TC-xx`, `SD-xx`) that matches the site's test-case document.
+- Test data is never assumed: it is read from the site, and values that can change (such as prices) are read at run time.
 - Tests tagged `@assumption` cover behaviour the requirements do not define yet. They are listed as open questions.
-- Adding a new site: create its page object in `pages/`, its specs in `tests/<site>/`, and its cases in `docs/`.
+- Adding a new site: create `pages/<site>/`, `tests/<site>/`, `data/<site>.ts` and `docs/<site>-test-cases.md`.
 
 ## Run
 
 ```
 npm install
 npx playwright install chromium
-npx playwright test tests/todo
-npx playwright test tests/todo --grep-invert "@assumption"
+npx playwright test
+npx playwright test tests/saucedemo
+npx playwright test --grep-invert "@assumption"
 ```

@@ -1,4 +1,4 @@
-import { test, expect } from '../../pages/fixtures';
+import { test, expect } from '../../pages/todo/fixtures';
 
 test.describe('Add tasks', () => {
   test('TC-01 adds an alphanumeric task with Enter', async ({ todo }) => {

@@ -1,4 +1,4 @@
-import { test, expect } from '../../pages/fixtures';
+import { test, expect } from '../../pages/todo/fixtures';
 
 test.describe('Done (Completed) tab', () => {
   test.beforeEach(async ({ todo }) => {
